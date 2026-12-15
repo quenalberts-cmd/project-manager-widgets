@@ -21,7 +21,7 @@ local function repaint()
             end
         end
         PM.ui.set("task" .. index, {
-            text = title and ((checked and "? " or "? ") .. title) or "-",
+            text = title and ((checked and "☑ " or "☐ ") .. title) or "—",
             enabled = title ~= nil and title ~= ""
         })
     end
@@ -76,14 +76,14 @@ return Widget {
         Title "Project Checklist",
         Text { id = "summary", "0 / 5 completed" },
         { type = "ProgressBar", id = "progress", maximum = 100, value = 0 },
-        Button { "-", id = "task1", action = "toggle1", enabled = false },
-        Button { "-", id = "task2", action = "toggle2", enabled = false },
-        Button { "-", id = "task3", action = "toggle3", enabled = false },
-        Button { "-", id = "task4", action = "toggle4", enabled = false },
-        Button { "-", id = "task5", action = "toggle5", enabled = false },
-        Button { "-", id = "task6", action = "toggle6", enabled = false },
-        Button { "-", id = "task7", action = "toggle7", enabled = false },
-        Button { "-", id = "task8", action = "toggle8", enabled = false },
+        Button { "—", id = "task1", action = "toggle1", enabled = false },
+        Button { "—", id = "task2", action = "toggle2", enabled = false },
+        Button { "—", id = "task3", action = "toggle3", enabled = false },
+        Button { "—", id = "task4", action = "toggle4", enabled = false },
+        Button { "—", id = "task5", action = "toggle5", enabled = false },
+        Button { "—", id = "task6", action = "toggle6", enabled = false },
+        Button { "—", id = "task7", action = "toggle7", enabled = false },
+        Button { "—", id = "task8", action = "toggle8", enabled = false },
         Button { "Reset checklist", action = "reset" }
     },
     actions = {
