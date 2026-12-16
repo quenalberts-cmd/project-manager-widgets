@@ -9,4 +9,8 @@ function storage.set(key, value)
     return PM.data.set(key, value)
 end
 
+function storage.id()
+    return PM.data.id()
+end
+
 return storage

@@ -1,4 +1,6 @@
 -- @api widget-storage@1 as storage
+-- @api widget-ui@1 as ui
+-- @api widget-events@1 as events
 -- Persistent per-copy checklist for Project Manager Next.
 -- Edit the task names in Variables / Data > Widget data > tasks (one per line).
 -- This layout displays up to eight tasks. Enable Lua for the placed widget.
@@ -21,13 +23,13 @@ local function repaint()
                 end
             end
         end
-        PM.ui.set("task" .. index, {
+        ui.set("task" .. index, {
             text = title and ((checked and "☑ " or "☐ ") .. title) or "—",
             enabled = title ~= nil and title ~= ""
         })
     end
-    PM.ui.set("summary", { text = count .. " / " .. total .. " completed" })
-    PM.ui.set("progress", { value = total > 0 and count / total * 100 or 0 })
+    ui.set("summary", { text = count .. " / " .. total .. " completed" })
+    ui.set("progress", { value = total > 0 and count / total * 100 or 0 })
 end
 
 local function toggle(index)
@@ -55,7 +57,7 @@ local function toggle(index)
     repaint()
 end
 
-PM.events.on("widget.ready", repaint)
+events.on("widget.ready", repaint)
 
 return Widget {
     id = "custom.persistent-checklist",
