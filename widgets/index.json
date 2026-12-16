@@ -1,1 +1,12 @@
-[{"name":"Persistent Project Checklist","file":"persistent-project-checklist.lua","sha256":"ff576b74e19cbd52c397a8ec825709f8265a16e4390a1751b62760a218502801"}]
+[
+  {
+    "name": "Persistent Project Checklist",
+    "file": "persistent-project-checklist.lua",
+    "sha256": "ff576b74e19cbd52c397a8ec825709f8265a16e4390a1751b62760a218502801"
+  },
+  {
+    "name": "Project Timer",
+    "file": "project-timer.pmwidget",
+    "sha256": "4c9a736a3c5de3da84aec2f69765f4f13a3aaeef9a83af0bba851e4aad120f49"
+  }
+]
