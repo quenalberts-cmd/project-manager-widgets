@@ -1,0 +1,121 @@
+{
+  "formatVersion": 1,
+  "modules": [
+    {
+      "name": "file-storage",
+      "version": 1,
+      "alias": "files",
+      "description": "Read and save text in the selected folder.",
+      "methods": [
+        {
+          "name": "read",
+          "parameters": [
+            "name"
+          ]
+        },
+        {
+          "name": "write",
+          "parameters": [
+            "name",
+            "text"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "widget-actions",
+      "version": 1,
+      "alias": "actions",
+      "description": "Register a named widget action.",
+      "methods": [
+        {
+          "name": "register",
+          "parameters": [
+            "name",
+            "callback"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "widget-events",
+      "version": 1,
+      "alias": "events",
+      "description": "Listen for widget events.",
+      "methods": [
+        {
+          "name": "on",
+          "parameters": [
+            "name",
+            "callback"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "widget-storage",
+      "version": 1,
+      "alias": "storage",
+      "description": "Read and save values for this widget copy.",
+      "methods": [
+        {
+          "name": "get",
+          "parameters": [
+            "key"
+          ]
+        },
+        {
+          "name": "set",
+          "parameters": [
+            "key",
+            "value"
+          ]
+        },
+        {
+          "name": "id",
+          "parameters": []
+        }
+      ]
+    },
+    {
+      "name": "widget-timers",
+      "version": 1,
+      "alias": "timers",
+      "description": "Read the clock and schedule repeating callbacks.",
+      "methods": [
+        {
+          "name": "now",
+          "parameters": []
+        },
+        {
+          "name": "setInterval",
+          "parameters": [
+            "callback",
+            "milliseconds"
+          ]
+        },
+        {
+          "name": "clearInterval",
+          "parameters": [
+            "id"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "widget-ui",
+      "version": 1,
+      "alias": "ui",
+      "description": "Update an element in this widget.",
+      "methods": [
+        {
+          "name": "set",
+          "parameters": [
+            "elementId",
+            "patch"
+          ]
+        }
+      ]
+    }
+  ]
+}
