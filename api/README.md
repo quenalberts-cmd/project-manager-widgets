@@ -4,6 +4,7 @@ The Lua modules in this folder are for Project Manager Next widgets. Each API ha
 
 | Folder | API | Functions |
 | --- | --- | --- |
+| [`file-storage/`](file-storage/) | `file-storage@1` | `read(name)`, `write(name, text)` |
 | [`widget-actions/`](widget-actions/) | `widget-actions@1` | `register(name, callback)` |
 | [`widget-events/`](widget-events/) | `widget-events@1` | `on(name, callback)` |
 | [`widget-storage/`](widget-storage/) | `widget-storage@1` | `get(key)`, `set(key, value)`, `id()` |
