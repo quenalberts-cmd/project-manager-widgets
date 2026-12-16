@@ -1,4 +1,6 @@
 """Bundle versioned Lua APIs into standalone Project Manager Next widgets."""
+import hashlib
+import json
 from pathlib import Path
 import re
 import sys
@@ -12,7 +14,8 @@ MAX_BYTES = 64 * 1024
 
 def bundle(source):
     lines = source.read_text(encoding="utf-8-sig").splitlines(keepends=True)
-    output = []
+    source_digest = hashlib.sha256("".join(lines).encode("utf-8")).hexdigest()
+    output = [f"-- PM widget API source: {source.stem} {source_digest}\n"]
     aliases = set()
     # Imports form a header before the widget's Lua code.
     for index, line in enumerate(lines):
@@ -41,7 +44,7 @@ def bundle(source):
     package = "".join(output).encode("utf-8")
     if len(package) > MAX_BYTES:
         raise ValueError(f"{source.name}: bundled widget exceeds 64 KiB")
-    return package
+    return package, source_digest
 
 
 def main():
@@ -54,9 +57,25 @@ def main():
         raise ValueError("Add a .lua file under widget-source/")
     destination = ROOT / "dist"
     destination.mkdir(exist_ok=True)
-    for name, package in packages.items():
+    feed = ROOT / "update-feed"
+    feed.mkdir(exist_ok=True)
+    entries = []
+    for name, (package, source_digest) in packages.items():
         (destination / name).write_bytes(package)
+        checksum = hashlib.sha256(package).hexdigest()
+        filename = f"{checksum}.pmwidget"
+        (feed / filename).write_bytes(package)
+        entries.append({
+            "name": Path(name).stem,
+            "sourceSha256": source_digest,
+            "sha256": checksum,
+        })
         print(f"Built dist/{name}")
+
+    manifest = json.dumps({"formatVersion": 1, "packages": entries}, indent=2) + "\n"
+    if len(manifest.encode("utf-8")) > MAX_BYTES:
+        raise ValueError("Widget update feed exceeds 64 KiB")
+    (feed / "index.json").write_text(manifest, encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

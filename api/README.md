@@ -24,7 +24,13 @@ These modules use the app's existing widget runtime. The app handles script cons
 2. Commit your changes in GitHub. Open the **Build widget packages** run in **Actions** and download the `project-manager-widgets` artifact. For a local build, run `python tools/build_widgets.py` and use the packages in `dist/`.
 3. Import the `.pmwidget` through **Layout Editor → Import widget**. Enable Lua for the placed copy when needed.
 
-The builder includes the selected modules in the package. Rebuild and reimport to pick up API changes. Publishing the built widget to the public catalog is a separate step.
+The builder includes the selected modules in the package. Current app builds use imported packages. For those builds, rebuild and reimport to pick up API changes.
+
+## Test update feed
+
+GitHub Actions publishes rebuilt packages and an index to `widget-api-feed-test/feed/` when the `widget-api-library` branch builds. The regular widget catalog on `main` is separate.
+
+The index lists each widget's source fingerprint and a SHA-256 for its package. Packages are named by checksum. Changes limited to API files leave the widget's source fingerprint intact. A future updater can use that fingerprint to apply API changes to a widget that already opted in and keep widget source changes on the normal import path.
 
 ## Add an API
 
