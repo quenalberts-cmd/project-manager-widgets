@@ -81,7 +81,7 @@
       "name": "widget-timers",
       "version": 1,
       "alias": "timers",
-      "description": "Read the clock and schedule repeating callbacks.",
+      "description": "Read the clock, schedule repeating callbacks, and create stopwatches.",
       "methods": [
         {
           "name": "now",
@@ -98,6 +98,12 @@
           "name": "clearInterval",
           "parameters": [
             "id"
+          ]
+        },
+        {
+          "name": "stopwatch",
+          "parameters": [
+            "onChange"
           ]
         }
       ]

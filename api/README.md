@@ -8,10 +8,12 @@ The Lua modules in this folder are for Project Manager Next widgets. Each API ha
 | [`widget-actions/`](widget-actions/) | `widget-actions@1` | `register(name, callback)` |
 | [`widget-events/`](widget-events/) | `widget-events@1` | `on(name, callback)` |
 | [`widget-storage/`](widget-storage/) | `widget-storage@1` | `get(key)`, `set(key, value)`, `id()` |
-| [`widget-timers/`](widget-timers/) | `widget-timers@1` | `now()`, `setInterval(callback, milliseconds)`, `clearInterval(id)` |
+| [`widget-timers/`](widget-timers/) | `widget-timers@1` | `now()`, `setInterval(callback, milliseconds)`, `clearInterval(id)`, `stopwatch(onChange)` |
 | [`widget-ui/`](widget-ui/) | `widget-ui@1` | `set(elementId, patch)` |
 
 These modules use the app's existing widget runtime. The app handles script consent, Professional access, and storage permissions. Declare storage keys in the widget's `variables` table. Each widget copy gets its own stored values. `id()` returns the current widget copy's ID. File paths in variables are text values.
+
+`stopwatch(onChange)` returns `play()`, `stop()`, `reset()`, `elapsed()`, and `isRunning()`. The callback receives elapsed milliseconds and the running state on changes and once per second while running. Stop holds the current elapsed time. Reset stops the stopwatch and clears the elapsed time. See [Project Timer](../widget-source/project-timer.lua).
 
 ## Build a widget
 
