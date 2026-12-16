@@ -17,6 +17,7 @@ def bundle(source):
     source_digest = hashlib.sha256("".join(lines).encode("utf-8")).hexdigest()
     output = [f"-- PM widget API source: {source.stem} {source_digest}\n"]
     aliases = set()
+    directives = []
     # Imports form a header before the widget's Lua code.
     for index, line in enumerate(lines):
         header = line.strip()
@@ -32,6 +33,7 @@ def bundle(source):
         if alias in aliases:
             raise ValueError(f"{source.name}:{index + 1}: duplicate alias {alias}")
         aliases.add(alias)
+        directives.append(f"-- @api {name}@{version} as {alias}\n")
         module = ROOT / "api" / name / f"{version}.lua"
         if not module.is_file():
             raise ValueError(f"{source.name}:{index + 1}: missing API {name}@{version}")
@@ -41,7 +43,7 @@ def bundle(source):
         index = len(lines)
 
     output.extend(lines[index:])
-    package = "".join(output).encode("utf-8")
+    package = "".join([output[0], *directives, *output[1:]]).encode("utf-8")
     if len(package) > MAX_BYTES:
         raise ValueError(f"{source.name}: bundled widget exceeds 64 KiB")
     return package, source_digest
