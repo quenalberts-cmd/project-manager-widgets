@@ -53,6 +53,21 @@
       ]
     },
     {
+      "name": "widget-formatting",
+      "version": 1,
+      "alias": "format",
+      "description": "Set widget alignment, text size, color, and font family.",
+      "methods": [
+        {
+          "name": "set",
+          "parameters": [
+            "elementId",
+            "options"
+          ]
+        }
+      ]
+    },
+    {
       "name": "widget-storage",
       "version": 1,
       "alias": "storage",
