@@ -1,0 +1,125 @@
+-- PM widget API source: project-timer 2bbfad8d5b8eed6c32cfa18d5ba7d3e557f59d8728d19859b5de1c440d1f59cd
+-- @api widget-timers@1 as timers
+-- @api widget-ui@1 as ui
+-- @api widget-formatting@1 as format
+-- @api widget-events@1 as events
+local timers = (function()
+-- Read the widget clock and manage recurring callbacks and stopwatches.
+local function stopwatch(onChange)
+    local elapsed = 0
+    local startedAt
+    local interval
+
+    local function currentElapsed()
+        if startedAt == nil then return elapsed end
+        return elapsed + math.max(0, PM.time.now() - startedAt)
+    end
+
+    local function notify()
+        onChange(currentElapsed(), startedAt ~= nil)
+    end
+
+    local function clearInterval()
+        if interval == nil then return end
+        PM.time.clearInterval(interval)
+        interval = nil
+    end
+
+    return {
+        elapsed = currentElapsed,
+        isRunning = function() return startedAt ~= nil end,
+        play = function()
+            if startedAt ~= nil then return end
+            startedAt = PM.time.now()
+            interval = PM.time.setInterval(notify, 1000)
+            notify()
+        end,
+        stop = function()
+            if startedAt == nil then return end
+            elapsed = currentElapsed()
+            clearInterval()
+            startedAt = nil
+            notify()
+        end,
+        reset = function()
+            clearInterval()
+            startedAt = nil
+            elapsed = 0
+            notify()
+        end
+    }
+end
+
+return {
+    now = PM.time.now,
+    setInterval = PM.time.setInterval,
+    clearInterval = PM.time.clearInterval,
+    stopwatch = stopwatch
+}
+end)()
+local ui = (function()
+-- Update a named element in the current widget.
+return { set = PM.ui.set }
+end)()
+local format = (function()
+-- Format a native widget text element or the widget layout.
+return {
+    set = function(elementId, options)
+        if not PM.formatting then return false end
+        PM.formatting.set(elementId == "layout" and "@layout" or elementId, options)
+        return true
+    end
+}
+end)()
+local events = (function()
+-- Subscribe to events in the current widget's runtime.
+return { on = PM.events.on }
+end)()
+
+local function repaint(elapsed, running)
+    local total = math.floor(elapsed / 1000)
+    local hours = math.floor(total / 3600)
+    local minutes = math.floor(total / 60) % 60
+    local seconds = total % 60
+    ui.set("timer", { text = string.format("%02d:%02d:%02d", hours, minutes, seconds) })
+    ui.set("toggle", { text = running and "Stop" or "Play" })
+end
+
+local timer = timers.stopwatch(repaint)
+
+events.on("widget.ready", function()
+    format.set("layout", { alignment = "center" })
+    format.set("timer", { alignment = "center", fontSize = 70, fontFamily = "Segoe UI" })
+end)
+
+return Widget {
+    id = "custom.timer",
+    name = "Project Timer",
+    version = "1.3.0",
+    scope = "activeProject",
+    size = { 3, 5 },
+    permissions = {},
+    formatting = {
+        layout = { alignment = "center" },
+        timer = { alignment = "center", fontSize = 70, fontFamily = "Segoe UI" }
+    },
+    layout = Stack { gap = 24,
+        Text { id = "timer", "00:00:00" },
+        Row { gap = 8,
+            Button { id = "toggle", action = "toggle", "Play" },
+            Button { action = "reset", "Reset" }
+        }
+    },
+    actions = {
+        toggle = function()
+            if timer.isRunning() then
+                timer.stop()
+            else
+                timer.play()
+            end
+        end,
+        reset = function()
+            timer.reset()
+        end
+    }
+}
