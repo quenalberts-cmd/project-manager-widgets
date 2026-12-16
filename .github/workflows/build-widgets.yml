@@ -1,0 +1,80 @@
+name: Build widget packages
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'api/**'
+      - 'widget-source/**'
+      - 'tools/build_widgets.py'
+      - '.github/workflows/build-widgets.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 tools/build_widgets.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: project-manager-widgets
+          path: dist/*.pmwidget
+          if-no-files-found: error
+      - if: github.ref == 'refs/heads/widget-api-library'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: widget-update-feed
+          path: update-feed/
+          if-no-files-found: error
+
+  publish-test-feed:
+    if: github.ref == 'refs/heads/widget-api-library'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: widget-api-test-feed
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: widget-update-feed
+          path: ${{ runner.temp }}/widget-update-feed
+      - name: Publish the test index and packages together
+        env:
+          SOURCE_COMMIT: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          source_head="$(git ls-remote --exit-code origin refs/heads/widget-api-library)"
+          if [[ "${source_head%%$'\t'*}" != "$SOURCE_COMMIT" ]]; then
+            echo "A newer commit is available. Skipping this build."
+            exit 0
+          fi
+
+          branch=widget-api-feed-test
+          set +e
+          git ls-remote --exit-code origin "refs/heads/$branch" >/dev/null
+          branch_status=$?
+          set -e
+          case "$branch_status" in
+            0)
+              git fetch --depth=1 origin "refs/heads/$branch"
+              git switch --detach FETCH_HEAD
+              ;;
+            2) git switch --orphan "$branch" ;;
+            *) exit "$branch_status" ;;
+          esac
+
+          mkdir -p feed
+          cp "$RUNNER_TEMP"/widget-update-feed/* feed/
+          git add -- feed/
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Publish widget packages from $SOURCE_COMMIT"
+          git push origin "HEAD:refs/heads/$branch"
