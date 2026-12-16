@@ -4,12 +4,12 @@
     {
       "name": "folder-notes",
       "sourceSha256": "9e45103d70fb0dfecbe055ac96c84f2f353e9bf37e2b6e9b83c88d90ef4daaef",
-      "sha256": "5ce016be3bfb7127fe86f59abea167fa3aa98256aeba4dfab848c20e86f81e8e"
+      "sha256": "ee6d04ef5c992d3232ce4410c31f71dea9036e5d0ce1e02bc4039167534d90b7"
     },
     {
       "name": "persistent-project-checklist",
       "sourceSha256": "143059b4663d1a92863fb949ffbda9bf7d577b6051ea35d88aaf141cfca92dcd",
-      "sha256": "8b934789e74ad05e228c3901c6edbcc5d24b22ba12a3c81782bf05ec785a2d70"
+      "sha256": "12530128a32f435070cdc290c7a370b6b4fe8680f03b2c42beb88876f195c80c"
     }
   ]
 }
