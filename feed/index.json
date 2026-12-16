@@ -1,0 +1,10 @@
+{
+  "formatVersion": 1,
+  "packages": [
+    {
+      "name": "persistent-project-checklist",
+      "sourceSha256": "143059b4663d1a92863fb949ffbda9bf7d577b6051ea35d88aaf141cfca92dcd",
+      "sha256": "8b934789e74ad05e228c3901c6edbcc5d24b22ba12a3c81782bf05ec785a2d70"
+    }
+  ]
+}
