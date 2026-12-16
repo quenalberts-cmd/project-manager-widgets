@@ -10,6 +10,11 @@
       "name": "persistent-project-checklist",
       "sourceSha256": "143059b4663d1a92863fb949ffbda9bf7d577b6051ea35d88aaf141cfca92dcd",
       "sha256": "12530128a32f435070cdc290c7a370b6b4fe8680f03b2c42beb88876f195c80c"
+    },
+    {
+      "name": "project-timer",
+      "sourceSha256": "7b4b8586ca59095a7b8280312bf29b7198fcc163e30cbe1b4f3d798d1bf8aa21",
+      "sha256": "4c9a736a3c5de3da84aec2f69765f4f13a3aaeef9a83af0bba851e4aad120f49"
     }
   ]
 }
